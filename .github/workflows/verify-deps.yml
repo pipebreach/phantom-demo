@@ -15,10 +15,10 @@ jobs:
   phantom:
     runs-on: ubuntu-latest
     steps:
-      - uses: pipebreach/phantom@493af6f8aa33a4c8b1a36b620b64b62ed1007bb5 # v0.2.0
+      - uses: pipebreach/phantom@0ae88bd6c987fb360bcd45f2744d2a9da13c0e19 # v0.6.0
         id: scan
         with:
-          spec: phantom-scan==0.2.0 # phantom verifying phantom
+          spec: phantom-scan==0.6.0 # phantom verifying phantom
       - name: Upload SARIF to code scanning
         uses: github/codeql-action/upload-sarif@411c4c9a36b3fca4d674f06b6396b2c6d23522c6 # v3.36.3
         if: always() && hashFiles('phantom-results.sarif') != ''

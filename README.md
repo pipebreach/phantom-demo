@@ -8,7 +8,7 @@ publishing anything malicious to a real registry.
 It shows two things:
 
 1. **Integration** (`verify-deps` workflow): a real GitHub Actions job that
-   consumes the published `pipebreach/phantom@v0.2.0` Action to verify a live
+   consumes the published `pipebreach/phantom@v0.6.0` Action to verify a live
    PyPI dependency and upload SARIF.
 2. **Detection** (`scenarios` workflow): controlled, offline scenarios where a
    tampered artifact is scanned against a clean source, covering the full
@@ -70,7 +70,7 @@ phantom's verdict (semantic, hard to hide from).
 ## Run it locally
 
 ```bash
-pip install phantom-scan==0.2.0
+pip install phantom-scan==0.6.0
 
 # Run every scenario and self-check the verdicts
 python run_all.py
@@ -99,12 +99,12 @@ tool uses to add new ecosystems.
 
 ## CI
 
-- **`scenarios`** installs `phantom-scan==0.2.0`, runs `run_all.py` (printing
+- **`scenarios`** installs `phantom-scan==0.6.0`, runs `run_all.py` (printing
   every difference and phantom's verdict), then runs one tampered scenario
   through the CLI to show phantom exiting non-zero: the log demonstrates what a
   real CI gate looks like when it catches a divergence.
-- **`verify-deps`** runs the `pipebreach/phantom@v0.2.0` Action against
-  `phantom-scan==0.2.0` itself and uploads SARIF. This is the trusted-dependency
+- **`verify-deps`** runs the `pipebreach/phantom@v0.6.0` Action against
+  `phantom-scan==0.6.0` itself and uploads SARIF. This is the trusted-dependency
   case: green means the Action integrates and the artifact matches its source.
   The injected-attack side is demonstrated by the controlled scenarios above,
   which do not depend on publishing a malicious package to a real registry.
