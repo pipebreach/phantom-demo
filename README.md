@@ -108,3 +108,7 @@ tool uses to add new ecosystems.
   case: green means the Action integrates and the artifact matches its source.
   The injected-attack side is demonstrated by the controlled scenarios above,
   which do not depend on publishing a malicious package to a real registry.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
